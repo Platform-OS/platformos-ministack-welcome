@@ -1,0 +1,22 @@
+---
+layout: application
+metadata:
+  title: Your mini-stack is ready
+---
+{% function config = 'welcome/config' %}
+
+{% render 'welcome/header', config: config %}
+
+<main class="wrap">
+  {% render 'welcome/hero', config: config %}
+  {% render 'welcome/stack', config: config %}
+  {% render 'welcome/start', config: config %}
+  {% render 'welcome/ai', config: config %}
+  {% render 'welcome/learn', config: config %}
+  {% render 'welcome/solutions', config: config %}
+  {% render 'welcome/whats_new', config: config %}
+  {% render 'welcome/help', config: config %}
+  {% render 'welcome/yours', config: config %}
+</main>
+
+{% render 'welcome/footer', config: config %}

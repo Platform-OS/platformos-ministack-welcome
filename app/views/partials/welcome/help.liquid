@@ -1,0 +1,11 @@
+<section class="block" id="help" aria-labelledby="help-title">
+  <div class="block__head">
+    <h2 id="help-title">Get help</h2>
+  </div>
+  <div class="grid grid--4">
+    {% render 'welcome/tile', url: config.links.community, title: 'platformOS community', text: 'Ask questions, share what you built, meet other builders.', cta: 'Join the community' %}
+    {% render 'welcome/tile', url: config.links.contact_support, title: 'Contact support', text: 'Talk to the platformOS team about your stack.' %}
+    {% render 'welcome/tile', url: config.links.partners, title: 'Hire an expert', text: 'Verified platformOS partners can migrate your data (from HubSpot, for example) and build what you need.' %}
+    {% render 'welcome/tile', url: config.links.status, title: 'Platform status', text: 'Incidents and maintenance.' %}
+  </div>
+</section>

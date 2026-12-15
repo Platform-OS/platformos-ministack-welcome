@@ -1,0 +1,10 @@
+<section class="block" id="ai" aria-labelledby="ai-title">
+  <div class="block__head">
+    <h2 id="ai-title">Build with AI</h2>
+  </div>
+  <div class="grid grid--3">
+    {% render 'welcome/tile', url: config.links.mcp_module, title: 'MCP module on this instance', text: 'This instance runs the MCP module. See how your own app can let an AI assistant work with its data.', note: 'Module install and its endpoint: see SPEC.md', cta: 'Try it' %}
+    {% render 'welcome/tile', url: config.links.pos_cli, title: 'pos-cli and AI init', text: 'One command connects Claude, Cursor or another MCP-capable tool to platformOS.', cta: 'pos-cli on GitHub' %}
+    {% render 'welcome/tile', url: config.links.paperclip_tutorial, title: 'Run an AI team with Paperclip', text: 'Tutorial: install Paperclip to manage your environment with AI agents.' %}
+  </div>
+</section>

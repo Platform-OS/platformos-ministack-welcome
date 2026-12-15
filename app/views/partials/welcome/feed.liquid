@@ -1,0 +1,21 @@
+{% comment %}
+  One feed column. Items are placeholders until a source is wired up (SPEC.md, "Feeds").
+  Params: feed ({ title, source, more })
+{% endcomment %}
+<section class="feed is-placeholder">
+  <header class="feed__head">
+    <h3>{{ feed.title }}</h3>
+    {% render 'welcome/ph', label: 'feed' %}
+  </header>
+  <ul class="feed__items">
+    {% for i in (1..3) %}
+      <li class="feed__item">
+        <span class="skeleton skeleton--title"></span>
+        <span class="skeleton skeleton--meta"></span>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if feed.more != blank %}
+    <a class="feed__more" href="{{ feed.more }}" target="_blank" rel="noopener">See all &rarr;</a>
+  {% endif %}
+</section>

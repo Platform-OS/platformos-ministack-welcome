@@ -1,0 +1,12 @@
+<section class="block" id="news" aria-labelledby="news-title">
+  <div class="block__head">
+    <h2 id="news-title">What's new</h2>
+    <p class="block__sub">Updates from the platformOS blog, the community, new courses and open-source releases.</p>
+  </div>
+  <div class="grid grid--4">
+    {% render 'welcome/feed', feed: config.feeds.blog %}
+    {% render 'welcome/feed', feed: config.feeds.community %}
+    {% render 'welcome/feed', feed: config.feeds.courses %}
+    {% render 'welcome/feed', feed: config.feeds.releases %}
+  </div>
+</section>

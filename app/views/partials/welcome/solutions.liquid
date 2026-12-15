@@ -1,0 +1,12 @@
+<section class="block" id="solutions" aria-labelledby="solutions-title">
+  <div class="block__head">
+    <h2 id="solutions-title">Ready-made solutions</h2>
+    <p class="block__sub">Working apps you can try now, then keep, change or remove.</p>
+  </div>
+  <div class="grid grid--4">
+    {% render 'welcome/tile', url: config.links.support_solution, title: 'Support solution', text: 'A help desk for your customers: tickets, knowledge base, replies by email.', note: 'Deployed here, or a link to a demo? See SPEC.md' %}
+    {% render 'welcome/tile', url: config.links.community_solution, title: 'Community solution', text: 'Groups, posts, events and messaging for your members.', note: 'Deployed here, or a link to a demo? See SPEC.md' %}
+    {% render 'welcome/tile', url: config.links.ready_made_apps, title: 'Apps for your business', text: 'Out-of-the-box apps that replace the SaaS tools you pay for today.' %}
+    {% render 'welcome/tile', url: config.links.modules, title: 'New modules', text: 'The latest modules from platformOS, such as email marketing.' %}
+  </div>
+</section>

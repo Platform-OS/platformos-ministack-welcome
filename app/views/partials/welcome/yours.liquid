@@ -1,0 +1,29 @@
+<section class="block block--muted" id="yours" aria-labelledby="yours-title">
+  <div class="block__head">
+    <h2 id="yours-title">This page is yours</h2>
+  </div>
+  <div class="grid grid--3">
+    <div class="note">
+      <h3>Change it</h3>
+      <p>It is an ordinary platformOS app. Deploy your own code over it with <code>pos-cli deploy welcome</code>, or start from its source.</p>
+      {% if config.links.welcome_source != blank %}
+        <a href="{{ config.links.welcome_source }}" target="_blank" rel="noopener">Source of this page &rarr;</a>
+      {% else %}
+        {% render 'welcome/ph', label: 'source repo' %}
+      {% endif %}
+    </div>
+    <div class="note">
+      <h3>Come back later</h3>
+      <p>Bookmark <strong>{{ config.host }}</strong>. The news and courses here update as we publish them.</p>
+    </div>
+    <div class="note">
+      <h3>Delete it</h3>
+      <p>Not needed? Delete this instance in the Portal. It will not be created again, and your stack is not affected.</p>
+      {% if config.stack.portal_url != blank %}
+        <a href="{{ config.stack.portal_url }}" target="_blank" rel="noopener">Open the Portal &rarr;</a>
+      {% else %}
+        {% render 'welcome/ph', label: 'Portal link' %}
+      {% endif %}
+    </div>
+  </div>
+</section>
