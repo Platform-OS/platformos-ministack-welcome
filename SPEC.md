@@ -2,20 +2,17 @@
 
 ## Why it exists
 
-From the mini-stack demo call with Adam (2026-12-09). Buying a mini-stack is part one: the
-customer chooses a size, a name and domain and where it runs, and the stack is built. Part two is
+Buying a mini-stack is part one: the customer chooses a size, a name and domain and where it runs, and the stack is built. Part two is
 this instance. As soon as the stack is Ready, the customer already has one instance on it, at
 `welcome.<stack domain>` (e.g. `https://welcome.ministack.site`).
 
 It is their landing page and dashboard: "hello world on steroids". Someone new to platformOS should
 get from "I just paid" to a working application quickly, without reading the docs first, and
-without opening a support ticket. In Adam's words: remove every barrier, give them instant
-gratification, "spoon-feed" them the next steps. Many buyers will be business owners and
-mid-tier companies kicking the tyres, not developers.
+without opening a support ticket: no barriers, something working at once, and every next step
+laid out. Many buyers will be business owners and mid-sized companies trying platformOS out,
+not developers.
 
 The customer can customise it, come back to it later, or delete it.
-
-People: Jenj designs it, Lukas builds it, Artur's PRD-to-app demo becomes the video on it.
 
 ## Who sees it
 
@@ -31,7 +28,7 @@ shown but not decided or not built.
 | --- | --- | --- | --- |
 | 1 | Hero | "Your mini-stack is ready", the stack domain, one paragraph: this is your first instance, created when the stack was built, yours to change or delete. Buttons: Start building, Make this page yours. | Real. The stack domain is the host without `welcome.`. |
 | 2 | Your stack (dashboard row) | Stack name, size, data center, environment, this instance's host. "Manage in the Portal" link. | Environment and host are real. The rest come from constants the Portal sets (below), placeholder until set. |
-| 3 | Next steps | Numbered steps with copyable commands: install pos-cli, connect this instance (`pos-cli env add`), connect your AI (`pos-cli ai init`), start an app (`pos-cli init`) and deploy it over this page. Next to them: the video "From a product description to a working app" (Artur's PRD demo: an AI builds a whole solution on platformOS from a product description). | Commands real (`--partner-portal-url` added when the Portal URL is known). Video placeholder. |
+| 3 | Next steps | Numbered steps with copyable commands: install pos-cli, connect this instance (`pos-cli env add`), connect your AI (`pos-cli ai init`), start an app (`pos-cli init`) and deploy it over this page. Next to them: the video "From a product description to a working app" (a recorded demo: an AI builds a whole solution on platformOS from a product requirements document). | Commands real (`--partner-portal-url` added when the Portal URL is known). Video placeholder. |
 | 4 | Build with AI | MCP module: deployed on this instance as a working demo of what their own app can offer an AI assistant. pos-cli and AI init. Tutorial: run an AI team with Paperclip. | pos-cli link real. MCP module and Paperclip tutorial placeholders. |
 | 5 | Learn | platformOS University: the updated course, video lessons recorded by subject-matter experts, built on the course module; sign up and work through it. Tutorials. Documentation. Resource centre. | Docs real, the rest placeholders. |
 | 6 | Ready-made solutions | Support solution and community solution: working apps they can try straight away (deployed on this instance, or links to them: open question 3). Apps for your business: out-of-the-box apps that replace SaaS tools ("move all your other SaaS onto platformOS"). New modules, e.g. the email marketing module. | All placeholders. |
@@ -59,9 +56,8 @@ this page renders. Never a key, token or anything else secret: the page is publi
 
 ## Feeds
 
-Adam wants every new article, course, release and community post to reach every welcome
-instance on its own ("an activity feed", "is RSS still used?"). Not mission-critical for the first
-version, but the page has the slots.
+Every new article, course, release and community post should reach every welcome instance on
+its own, as an activity feed. Not needed for the first version, but the page has the slots.
 
 Suggested shape:
 - A background job on the instance fetches each source every few hours and stores the latest
@@ -86,10 +82,12 @@ Suggested shape:
 
 ## How it gets onto the instance
 
-The Portal deploys a release archive (`pos-cli archive`) of this app to the new instance; with no
-archive configured, the instance is created empty (TASK-108 AC #4). So the app must deploy onto an
-empty instance in one go: no manual steps, no data import. Modules it needs (the MCP module, and the
-support and community solutions if they are deployed here) have to be inside the archive.
+Every change to `app/` merged to `main` is linted and published as a GitHub release (see
+README.md, "Releases"). The Portal deploys the latest release's `welcome-release.zip` to the new
+instance; with no archive configured, the instance is created empty (TASK-108 AC #4). So the app
+must deploy onto an empty instance in one go: no manual steps, no data import. Modules it needs
+(the MCP module, and the support and community solutions if they are deployed here) have to be
+inside the archive. `modules/` is part of the archive and of the release trigger.
 
 ## Constraints
 
