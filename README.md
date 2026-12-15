@@ -1,7 +1,7 @@
 # mini-stack welcome instance (mock-up)
 
 The first instance a customer gets on a new mini-stack, at `welcome.<stack domain>`. This is a
-deployable mock-up: every section Adam listed is on the page, and anything not decided yet is
+deployable mock-up: every planned section is on the page, and anything not decided yet is
 marked with an orange **placeholder** pill and a dashed border.
 
 What it should become is in [SPEC.md](SPEC.md). The Portal side (creating this instance when a
@@ -26,10 +26,24 @@ pos-cli constants set --name MINISTACK_DATA_CENTER --value "EU (Frankfurt)"     
 pos-cli constants set --name MINISTACK_PORTAL_URL  --value https://portal.example.com    welcome-test
 ```
 
-## Release archive
+## Releases
 
-`pos-cli archive -o tmp/welcome-release.zip` builds the same zip `pos-cli deploy` uploads. That is
-the "welcome app package" TASK-108 AC #4 would deploy to the instance.
+Every push to `main` that changes `app/` (a merged pull request) runs
+[`.github/workflows/release.yml`](.github/workflows/release.yml): `pos-cli check`, then
+`pos-cli archive`, then a GitHub release `welcome-<UTC timestamp>-<sha7>` marked **Latest**, with
+`welcome-release.zip` and its `.sha256`. A pull request gets the same lint and build, without a
+release. Running the workflow by hand on `main` releases whatever is there.
+
+The newest release's zip is always at:
+
+```
+https://github.com/Platform-OS/platformos-ministack-welcome/releases/latest/download/welcome-release.zip
+```
+
+That is the URL the Portal deploys to a new mini-stack's welcome instance. To pin a version,
+use the release's own URL, `.../releases/download/<tag>/welcome-release.zip`.
+
+`pos-cli archive -o tmp/welcome-release.zip` builds the same zip locally.
 
 ## Where things are
 
