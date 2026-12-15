@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ context.page.metadata.title | default: 'Welcome' }}</title>
+    <link rel="stylesheet" href="{{ 'styles/welcome.css' | asset_url }}">
+    <script src="{{ 'scripts/welcome.js' | asset_url }}" defer></script>
+  </head>
+  <body>
+    {{ content_for_layout }}
+  </body>
+</html>

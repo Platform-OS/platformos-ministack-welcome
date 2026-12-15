@@ -1,0 +1,17 @@
+<section class="block" id="stack" aria-labelledby="stack-title">
+  <div class="block__head">
+    <h2 id="stack-title">Your stack</h2>
+    {% if config.stack.portal_url != blank %}
+      <a class="block__link" href="{{ config.stack.portal_url }}" target="_blank" rel="noopener">Manage in the Portal &rarr;</a>
+    {% else %}
+      <span class="block__link is-placeholder">Manage in the Portal {% render 'welcome/ph' %}</span>
+    {% endif %}
+  </div>
+  <div class="stats">
+    {% render 'welcome/stat', label: 'Stack', value: config.stack.name %}
+    {% render 'welcome/stat', label: 'Size', value: config.stack.size %}
+    {% render 'welcome/stat', label: 'Data center', value: config.stack.data_center %}
+    {% render 'welcome/stat', label: 'Environment', value: config.environment %}
+    {% render 'welcome/stat', label: 'This instance', value: config.host %}
+  </div>
+</section>

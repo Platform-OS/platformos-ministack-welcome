@@ -1,0 +1,62 @@
+{% comment %}
+  Everything the welcome page shows that is not fixed copy lives here.
+
+  - stack.*  comes from instance constants the Portal sets when it creates this
+             instance (see SPEC.md, "Data the Portal provides"). Unset -> null,
+             and the page shows a placeholder.
+  - links.*  an empty string means "not decided yet": the tile renders as a
+             placeholder instead of a link. Fill a URL in and it becomes live.
+  - feeds.*  source is where the items will come from once fetched; empty
+             means the source is not decided yet.
+{% endcomment %}
+{% liquid
+  assign host = context.location.host
+  assign prefix = host | slice: 0, 8
+  if prefix == 'welcome.'
+    assign stack_domain = host | remove_first: 'welcome.'
+  else
+    assign stack_domain = host
+  endif
+
+  assign config = {
+    "host": host,
+    "stack_domain": stack_domain,
+    "environment": context.environment,
+    "stack": {
+      "name": context.constants.MINISTACK_NAME,
+      "size": context.constants.MINISTACK_SIZE,
+      "data_center": context.constants.MINISTACK_DATA_CENTER,
+      "portal_url": context.constants.MINISTACK_PORTAL_URL
+    },
+    "links": {
+      "docs": "https://documentation.platformos.com",
+      "get_started": "https://documentation.platformos.com/get-started",
+      "community": "https://community.platformos.com",
+      "blog": "https://www.platformos.com/blog",
+      "github": "https://github.com/Platform-OS",
+      "pos_cli": "https://github.com/Platform-OS/pos-cli",
+      "course": "",
+      "tutorials": "",
+      "resource_centre": "",
+      "prd_video": "",
+      "mcp_module": "",
+      "support_solution": "",
+      "community_solution": "",
+      "ready_made_apps": "",
+      "modules": "",
+      "paperclip_tutorial": "",
+      "partners": "",
+      "contact_support": "",
+      "status": "",
+      "welcome_source": ""
+    },
+    "feeds": {
+      "blog": { "title": "Blog", "source": "", "more": "https://www.platformos.com/blog" },
+      "community": { "title": "Community", "source": "", "more": "https://community.platformos.com" },
+      "courses": { "title": "New courses", "source": "", "more": "" },
+      "releases": { "title": "Open-source releases", "source": "", "more": "https://github.com/Platform-OS" }
+    }
+  }
+
+  return config
+%}

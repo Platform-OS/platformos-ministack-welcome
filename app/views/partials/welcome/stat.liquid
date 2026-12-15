@@ -1,0 +1,10 @@
+{% comment %} Params: label, value {% endcomment %}
+<div class="stat{% if value == blank %} is-placeholder{% endif %}">
+  <span class="stat__label">{{ label }}</span>
+  {% if value != blank %}
+    <span class="stat__value">{{ value }}</span>
+  {% else %}
+    <span class="stat__value">&mdash;</span>
+    {% render 'welcome/ph', label: 'set by the Portal' %}
+  {% endif %}
+</div>

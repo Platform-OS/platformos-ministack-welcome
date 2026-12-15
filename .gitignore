@@ -1,0 +1,4 @@
+.pos
+tmp/
+dist/
+node_modules/

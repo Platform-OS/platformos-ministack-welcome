@@ -1,0 +1,11 @@
+<section class="block" id="learn" aria-labelledby="learn-title">
+  <div class="block__head">
+    <h2 id="learn-title">Learn</h2>
+  </div>
+  <div class="grid grid--4">
+    {% render 'welcome/tile', url: config.links.course, title: 'platformOS University', text: 'Video lessons recorded by the people who build platformOS. Sign up and work through it at your own pace.', cta: 'Start the course' %}
+    {% render 'welcome/tile', url: config.links.tutorials, title: 'Tutorials', text: 'Short, hands-on guides for the things you will build first.' %}
+    {% render 'welcome/tile', url: config.links.docs, title: 'Documentation', text: 'Liquid, GraphQL, modules and the platform reference.', cta: 'Read the docs' %}
+    {% render 'welcome/tile', url: config.links.resource_centre, title: 'Resource centre', text: 'Articles, videos and how-tos from platformOS and our partners.' %}
+  </div>
+</section>

@@ -1,0 +1,45 @@
+{% liquid
+  assign env_add = 'pos-cli env add welcome --url https://' | append: config.host
+  if config.stack.portal_url != blank
+    assign env_add = env_add | append: ' --partner-portal-url ' | append: config.stack.portal_url
+  endif
+%}
+<section class="block" id="start" aria-labelledby="start-title">
+  <div class="block__head">
+    <h2 id="start-title">Next steps</h2>
+    <a class="block__link" href="{{ config.links.get_started }}" target="_blank" rel="noopener">Getting started guide &rarr;</a>
+  </div>
+  <div class="split">
+    <ol class="steps">
+      <li class="step">
+        <h3>Install pos-cli</h3>
+        <p>The command-line tool for deploying to and managing your instances.</p>
+        {% render 'welcome/command', cmd: 'npm install -g @platformos/pos-cli' %}
+      </li>
+      <li class="step">
+        <h3>Connect this instance</h3>
+        <p>Sign in once and pos-cli remembers it as <code>welcome</code>.</p>
+        {% render 'welcome/command', cmd: env_add %}
+      </li>
+      <li class="step">
+        <h3>Connect your AI</h3>
+        <p>Registers the platformOS MCP servers in your AI tool, so your assistant can read the docs, check your code and deploy.</p>
+        {% render 'welcome/command', cmd: 'pos-cli ai init' %}
+      </li>
+      <li class="step">
+        <h3>Start an app and deploy it</h3>
+        <p>Start from a template, then deploy over this page whenever you are ready.</p>
+        {% render 'welcome/command', cmd: 'pos-cli init' %}
+        {% render 'welcome/command', cmd: 'pos-cli deploy welcome' %}
+      </li>
+    </ol>
+    <aside class="video{% if config.links.prd_video == blank %} is-placeholder{% endif %}">
+      <div class="video__frame" aria-hidden="true"><span class="video__play"></span></div>
+      <h3>From a product description to a working app {% if config.links.prd_video == blank %}{% render 'welcome/ph', label: 'video' %}{% endif %}</h3>
+      <p>Watch an AI build a complete solution on platformOS from a product requirements document.</p>
+      {% if config.links.prd_video != blank %}
+        <a class="btn" href="{{ config.links.prd_video }}" target="_blank" rel="noopener">Watch the video</a>
+      {% endif %}
+    </aside>
+  </div>
+</section>

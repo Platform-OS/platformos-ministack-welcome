@@ -1,0 +1,21 @@
+{% comment %}
+  A card that links somewhere. url empty -> rendered as a placeholder, not a link.
+  Params: url, title, text, cta (optional), note (optional: what the placeholder stands for)
+{% endcomment %}
+{% liquid
+  assign note = note | default: ''
+  if url != blank
+    assign tag = 'a'
+  else
+    assign tag = 'div'
+  endif
+%}
+<{{ tag }} class="tile{% if url == blank %} is-placeholder{% endif %}"{% if url != blank %} href="{{ url }}" target="_blank" rel="noopener"{% endif %}>
+  <span class="tile__head">
+    <span class="tile__title">{{ title }}</span>
+    {% if url == blank %}{% render 'welcome/ph' %}{% endif %}
+  </span>
+  <span class="tile__text">{{ text }}</span>
+  {% if note != blank %}<span class="tile__note">{{ note }}</span>{% endif %}
+  {% if url != blank %}<span class="tile__cta">{{ cta | default: 'Open' }} &rarr;</span>{% endif %}
+</{{ tag }}>

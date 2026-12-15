@@ -1,0 +1,89 @@
+# Lint and build the welcome app on every pull request; on main, also publish it as a release.
+#
+# Each release is welcome-<UTC timestamp>-<sha7>, marked Latest, so the newest zip is always at
+# https://github.com/Platform-OS/platformos-ministack-welcome/releases/latest/download/welcome-release.zip
+# (the URL the Portal deploys), and every earlier one stays available for pinning.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'modules/**'
+      - '.github/workflows/release.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'modules/**'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# one release at a time, so the newest merge is the one left marked Latest
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  POS_CLI_VERSION: 6.9.0
+  ASSET: welcome-release.zip
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install pos-cli
+        run: npm install --global --no-audit --no-fund "@platformos/pos-cli@${POS_CLI_VERSION}"
+
+      - name: Lint
+        run: pos-cli check run .
+
+      - name: Build the release archive
+        run: |
+          pos-cli archive -o "dist/${ASSET}"
+          cd dist
+          sha256sum "${ASSET}" > "${ASSET}.sha256"
+          unzip -l "${ASSET}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: welcome-release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: welcome-release
+          path: dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="welcome-$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          gh release create "$tag" "dist/${ASSET}" "dist/${ASSET}.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$tag" \
+            --generate-notes \
+            --latest
+          echo "Released $tag: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}" >> "$GITHUB_STEP_SUMMARY"
